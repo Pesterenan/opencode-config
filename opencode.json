@@ -59,13 +59,6 @@
           "--caps=devtools,network,storage,testing",
           "--output-dir=.playwright-mcp"
         ]
-      },
-      "web-search": {
-        "type": "local",
-        "command": [
-          "node",
-          "{env:WEB_SEARCH_MCP}"
-        ]
       }
     }
   },

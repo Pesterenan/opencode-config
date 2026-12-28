@@ -20,9 +20,8 @@ Personal OpenCode configuration (config, agents, commands, skills), synced acros
    - `LLAMA_API_KEY` — API key for the local llama.cpp server
    - `LLAMA_HOST` — host of the llama.cpp server (`127.0.0.1` locally, or the
      PC's LAN IP when accessed from another machine)
-   - `WEB_SEARCH_MCP` — absolute path to the web-search MCP entrypoint,
-     e.g. `E:\mcps\web-search-mcp-v0.3.2\dist\index.js` (Windows) or
-     `~/mcps/web-search-mcp/dist/index.js` (Linux)
+
+Web search/fetch use OpenCode's native `websearch`/`webfetch` tools — no MCP needed.
 4. `service.json` is generated locally by OpenCode (local server auth) — machine-specific, never committed.
 
 ## Layout
