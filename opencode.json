@@ -23,7 +23,7 @@
         "maxTokensField": "max_tokens"
       },
       "settings": {
-        "baseURL": "http://127.0.0.1:9931/v1",
+        "baseURL": "http://{env:LLAMA_HOST}:9931/v1",
         "apiKey": "{env:LLAMA_API_KEY}",
         "timeout": 900000,
         "headerTimeout": 900000,
@@ -74,7 +74,7 @@
       "package": "llama-sync@latest",
       "options": {
         "llama.cpp": {
-          "url": "http://127.0.0.1:9931",
+          "url": "http://{env:LLAMA_HOST}:9931",
           "headers": {
             "Authorization": "Bearer {env:LLAMA_API_KEY}"
           },
