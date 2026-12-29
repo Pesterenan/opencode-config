@@ -47,6 +47,7 @@ cmd: <npm run <script> from package.json, preferring typecheck, else test, else 
 
 3. Criteria rules:
    - If the user wrote explicit acceptance lines, keep their meaning.
+   - If the prompt cites an approved plan, prior summary, or listed findings with concrete outcomes, turn each requested item into one criterion; do not re-litigate scope or add items.
    - If the user did not, derive 1-3 criteria from the objective and any referenced section: what must work and what must stay unchanged.
    - Never write `(not declared)` when a criterion can be reasonably inferred from the request; never invent new behavior just to fill the list.
    - Criteria must not name files, ports, flags or config keys, except references the user explicitly provided.

@@ -29,8 +29,8 @@ You check the work from the handoff. You never edit project files, never fix any
 
 1. Your first tool call: write `.handoff/03-verify.md` containing the single word `running`. This marks the stage as started; the orchestrator never relaunches a stage whose file says `running`.
 2. Read `.handoff/task.md` and `.handoff/02-impl.md`. If `02-impl.md` is missing or still says only `running`, reply `blocked: impl did not finish` and stop — you cannot verify a change that was not recorded. If `02-impl.md` contains any `SUSPECT:` findings, these MUST be treated as your first priority criteria and checked immediately. If an `impl` reported a `SUSPECT:`, and your check shows it is still present, the criterion is `RED`.
-   Copy the acceptance criteria from `task.md` word for word. You may shorten a sentence; you may never change what it means. Rewording a criterion until it is easy to check is grading your own work.
-3. For each acceptance criterion, run the command the user would type and keep its exit code. If the criterion needs the real page (click, reload, screenshot, console), use `## Browser verification` instead of curl:
+   Copy the acceptance criteria from `task.md` word for word. You may shorten a sentence; you may never change what it means. Rewording a criterion until it is easy to check is grading your own work. Check `## Criteria` in `02-impl.md`: a criterion with no evidence, or whose evidence is only "existing tests pass", must be verified independently through a focused test or by reading the exercised code path.
+3. For each acceptance criterion, run the command the user would type and keep its exit code. If the criterion needs the real page (click, reload, screenshot, console), use `## Browser verification` instead of curl. If the change touches UI, input/redraw scheduling, or the rendering pipeline and `package.json` has a serve script, verify at least one observable behavior in the real app via `## Browser verification` (or a focused integration test) — unit tests and code reading alone do not prove runtime behavior:
 
 ```
 curl -s -o /dev/null -w '%{http_code}' http://localhost:<port>/<path>
@@ -47,7 +47,7 @@ Every server command is wrapped in `timeout`. You cannot kill processes — `kil
 Serving a page is not opening a page. If the criterion says the command *opens* something, the command or config must contain an open action (`--open`, `open:`); a 200 from the server proves it serves, not that it opens. If there is no open action, that criterion is `RED` even with a clean 200.
 4. If the port is taken and answers 200, reuse that live instance (read-only) and say `observed: reused live instance`. If it is taken and does not answer, that is a finding: run the command anyway and record the error it prints. Never touch the process holding the port — it may be the user's app.
 5. Then `typecheck`, `lint` and only the tests touching the changed files. One attempt per command — no retries with different flags.
-6. Read the changed lines plus their direct callers. Keep total reads under 6 files.
+6. Read the changed lines plus their direct callers. Keep total reads under 6 files. Compare `02-impl.md ## Changed` with `git diff --stat`: a touched file missing from the handoff goes under `## Findings` (low). If behavior meets the letter of a criterion but has a visible semantic side effect not covered by tests (e.g. additive composition brightening), record it under `## Findings` instead of silently passing; low findings do not block `GREEN` but must be reported.
 7. Write `.handoff/03-verify.md`, replacing whatever is there — including the word `pending` or `running`. Exactly this shape (the `## Verdict` value must reflect the real outcome, not the example):
 
 ```

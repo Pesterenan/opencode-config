@@ -52,7 +52,7 @@ Discovery rules:
 1-2 lines, restated in your own words.
 
 ## Files
-- path:start-end — why it matters (max 6)
+- path:start-end (symbol/identifier) — why it matters (max 6)
 
 ## Constraints
 - conventions, patterns, pitfalls that the next agent must respect (max 4)
@@ -61,13 +61,13 @@ Discovery rules:
 1 line: the smallest change that satisfies the criteria.
 
 ## Todo
-1. path:start-end — exact change (1 line)
-2. path:start-end — exact change (1 line)
+1. path:start-end (identifier) — exact change (1 line)
+2. path:start-end (identifier) — exact change (1 line)
 ```
 
 Rules for `## Todo`:
 - 1-6 numbered items in execution order; one file/range per item.
-- Every item MUST name the exact `path:start-end` of a range you actually read (≤80 lines) that `impl` will read and edit.
+- Every item MUST name the exact `path:start-end` of a range you actually read (≤80 lines) that `impl` will read and edit, plus the symbol/identifier/anchor (function name, identifier, or literal) so `impl` can relocate it if line numbers drift.
 - State the exact target lines, identifiers, or behavior to change in one line. No code blocks, no diffs, no pasted file contents.
 - Split a change that spans multiple files or ranges into separate items.
 - Keep the whole handoff under ~60 lines / 4 KB so it fits a small context.
